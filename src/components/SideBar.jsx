@@ -1,9 +1,9 @@
 import React from "react";
 import useApi from "../hooks/useApi";
 
-export default function SideBar({ toggle, setToggle, selectedCity }) {
+export default function SideBar({ toggle, setToggle, selectedCity, type }) {
   const { data, loading, error } = useApi(
-    `https://api.openweathermap.org/data/2.5/weather?q=${selectedCity}&appid=fc4cd9fc7d6a8795a862c14864b00ffe&units=metric`
+    `https://api.openweathermap.org/data/2.5/weather?q=${selectedCity}&appid=fc4cd9fc7d6a8795a862c14864b00ffe&units=${type}`
   );
   console.log(data);
   const today = new Date();
@@ -61,7 +61,9 @@ export default function SideBar({ toggle, setToggle, selectedCity }) {
           <h3 className="text-8xl text-center text-gray-300 flex">
             {Math.round(data?.main ? data.main.temp : "loading")}
           </h3>
-          <h4 className="text-6xl text-center text-gray-400">°C</h4>
+          <h4 className="text-6xl text-center text-gray-400">
+            °{type === "metric" ? "C" : "F"}
+          </h4>
         </div>
         <h3 className="text-gray-400 text-center text-3xl font-semibold p-8">
           {data?.weather?.map((e) => e.description)}

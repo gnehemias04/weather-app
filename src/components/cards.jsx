@@ -64,9 +64,9 @@ function groupByDays(list) {
     .filter((d) => d !== null);
 }
 
-export default function Cards({ selectedCity }) {
+export default function Cards({ selectedCity, type, setType }) {
   const { data, loading, error } = useApi(
-    `https://api.openweathermap.org/data/2.5/forecast?q=${selectedCity}&appid=fc4cd9fc7d6a8795a862c14864b00ffe&units=metric`
+    `https://api.openweathermap.org/data/2.5/forecast?q=${selectedCity}&appid=fc4cd9fc7d6a8795a862c14864b00ffe&units=${type}`
   );
 
   if (loading) return <p>Loading...</p>;
@@ -77,10 +77,24 @@ export default function Cards({ selectedCity }) {
   return (
     <section className="w-full max-w-sm px-5 mt-12 md:w-full md:max-w-none md:m-auto md:flex md:flex-col md:items-center md:justify-center">
       <div className="pt-2 pb-4 w-full flex justify-end gap-2">
-        <button className="cursor-pointer w-10 h-10 pr-1 pt-1 text-center text-xl font-bold text-[#110E3C] bg-[#E7E7EB] rounded-full">
+        <button
+          onClick={() => setType("metric")}
+          className={`cursor-pointer w-10 h-10 pr-1 pt-1 text-center text-xl font-bold ${
+            type === "metric"
+              ? "bg-[#E7E7EB] text-[#110E3C] "
+              : "bg-[#585676] text-[#E7E7EB] "
+          } rounded-full`}
+        >
           °C
         </button>
-        <button className="cursor-pointer w-10 h-10 pr-1 pt-1 text-center text-xl font-bold text-[#E7E7EB] bg-[#585676] rounded-full">
+        <button
+          onClick={() => setType("imperial")}
+          className={`cursor-pointer w-10 h-10 pr-1 pt-1 text-center text-xl font-bold ${
+            type === "imperial"
+              ? "bg-[#E7E7EB] text-[#110E3C]"
+              : "bg-[#585676] text-[#E7E7EB]"
+          }   rounded-full`}
+        >
           °F
         </button>
       </div>
@@ -106,8 +120,12 @@ export default function Cards({ selectedCity }) {
               />
             </span>
             <div className="flex gap-2 mt-2">
-              <p>{day.tempMax}°C</p>
-              <p className="text-[#A09FB1]">{day.tempMin}°C</p>
+              <p>
+                {day.tempMax}°{type === "metric" ? "C" : "F"}
+              </p>
+              <p className="text-[#A09FB1]">
+                {day.tempMin}°{type === "metric" ? "C" : "F"}
+              </p>
             </div>
           </div>
         ))}

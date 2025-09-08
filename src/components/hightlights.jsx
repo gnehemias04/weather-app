@@ -1,17 +1,17 @@
 import React, { useState } from "react";
 import useApi from "../hooks/useApi";
 
-export default function Hightlights({ selectedCity }) {
+export default function Hightlights({ selectedCity, type }) {
   const direction = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
   const { data, loading, error } = useApi(
-    `https://api.openweathermap.org/data/2.5/weather?q=${selectedCity}&appid=fc4cd9fc7d6a8795a862c14864b00ffe&units=metric`
+    `https://api.openweathermap.org/data/2.5/weather?q=${selectedCity}&appid=fc4cd9fc7d6a8795a862c14864b00ffe&units=${type}`
   );
   console.log(data);
   function getCardinal(deg) {
     if (deg == null) return "N/A";
     const index = Math.round(deg / 45) % 8;
     return direction[index];
-  }
+  } //2,23694
   return (
     <section className="w-full max-w-sm px-5 mt-12 md:w-full md:max-w-none md:m-auto md:flex md:flex-col md:items-center md:justify-center ">
       <h2 className=" h-7 text-gray-300 text-2xl font-bold my-5 md:w-full md:max-w-2xl md:text-left">
@@ -26,7 +26,9 @@ export default function Hightlights({ selectedCity }) {
             <h3 className="text-[#E7E7EB] text-6xl font-bold">
               {data?.wind?.speed}
             </h3>
-            <h4 className="text-[#E7E7EB] text-4xl mb-2 ml-1">ms</h4>
+            <h4 className="text-[#E7E7EB] text-4xl mb-2 ml-1">
+              {type === "metric" ? "ms" : "mph"}
+            </h4>
           </div>
           <div className="flex items-center text-[#E7E7EB] text-sm">
             <span className="flex justify-center items-center w-8 h-8 m-3 rounded-full bg-[#ffffff4d]">
@@ -68,9 +70,17 @@ export default function Hightlights({ selectedCity }) {
           </h2>
           <div className="flex items-end h-20 mb-4">
             <h3 className="text-[#E7E7EB] text-6xl font-bold">
-              {data?.visibility ? (data.visibility / 1000).toFixed(2) : ""}
+              {type === "metric"
+                ? data?.visibility
+                  ? (data.visibility / 1000).toFixed(2)
+                  : ""
+                : data?.visibility
+                ? ((data.visibility / 1000) * 0.621371).toFixed(2)
+                : ""}
             </h3>
-            <h4 className="text-[#E7E7EB] text-4xl mb-2 ml-1">km</h4>
+            <h4 className="text-[#E7E7EB] text-4xl mb-2 ml-1">
+              {type === "metric" ? "km" : "miles"}
+            </h4>
           </div>
         </div>
         <div className="w-full max-w-[328px] flex flex-col items-center justify-center bg-[#1E213A] p-4">

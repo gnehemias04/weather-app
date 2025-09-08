@@ -8,6 +8,7 @@ import SideBar from "./components/SideBar";
 function App() {
   const [toggle, setToggle] = useState(false);
   const [selectedCity, setSelectedCity] = useState("london");
+  const [type, setType] = useState("metric");
   console.log(selectedCity);
 
   return (
@@ -21,10 +22,11 @@ function App() {
         toggle={toggle}
         setToggle={setToggle}
         selectedCity={selectedCity}
+        type={type}
       />
       <main className="w-full md:w-[70%] bg-[#100E1D] flex flex-col justify-center items-center">
-        <Cards selectedCity={selectedCity} />
-        <Hightlights selectedCity={selectedCity} />
+        <Cards selectedCity={selectedCity} type={type} setType={setType} />
+        <Hightlights selectedCity={selectedCity} type={type} />
         <Footer />
       </main>
     </div>
